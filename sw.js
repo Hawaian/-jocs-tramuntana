@@ -1,6 +1,6 @@
 // Tramuntana · Ment Activa · PWA estàtica, configuració actualitzable.
-const CACHE='mentactiva-pwa-v3-3-0';
-const ASSETS=['./','./index.html','./styles.css?v=330','./app.js?v=330','./manifest.webmanifest','./marca-tramuntana.webp','./roda-verda.png','./capcalera-mobil-viver.webp','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./icona-sto.svg','./icona-stoa.svg','./icona-soi.svg','./icona-sfg.svg'];
+const CACHE='mentactiva-pwa-v3-3-2';
+const ASSETS=['./audio/aplaudiments.mp3','./','./index.html','./styles.css?v=332','./app.js?v=332','./manifest.webmanifest','./marca-tramuntana.webp','./roda-verda.png','./capcalera-mobil-viver.webp','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./icona-sto.svg','./icona-stoa.svg','./icona-soi.svg','./icona-sfg.svg'];
 const CONFIG=['./favorits.json','./favorits-cloud.json','./analitica.json'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
@@ -19,7 +19,7 @@ self.addEventListener('fetch',event=>{
    return;
  }
  if(req.mode==='navigate'){
-   event.respondWith(fetch(req).then(res=>{if(res.ok){const copy=res.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put('./index.html','./styles.css?v=330','./app.js?v=330',copy)))}return res}).catch(async()=>await caches.match('./index.html')||Response.error()));return;
+   event.respondWith(fetch(req).then(res=>{if(res.ok){const copy=res.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put('./index.html','./styles.css?v=332','./app.js?v=332',copy)))}return res}).catch(async()=>await caches.match('./index.html')||Response.error()));return;
  }
  event.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{if(res.ok){const copy=res.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(req,copy)))}return res})));
 });

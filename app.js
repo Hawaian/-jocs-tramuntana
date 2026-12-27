@@ -658,7 +658,7 @@ async function initAnalytics(){
 initAnalytics();
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function button(label,cls='choice'){const b=document.createElement('button');b.className=cls;b.textContent=label;return b}
-function clearGame(){gameSerial++;if(timeoutId!==null){clearTimeout(timeoutId);timeoutId=null}}
+function clearGame(){stopCelebration();gameSerial++;if(timeoutId!==null){clearTimeout(timeoutId);timeoutId=null}}
 function later(fn,ms,serial){timeoutId=setTimeout(()=>{timeoutId=null;if(serial===gameSerial)fn()},ms)}
 function startGame(g=game){clearGame();game=g;const serial=gameSerial,lev=Number($('gamelevel').value),area=$('gamearea');area.replaceChildren();for(const b of document.querySelectorAll('[data-game]'))b.classList.toggle('active',b.dataset.game===g);const fb=document.createElement('p');fb.className='feedback';fb.setAttribute('role','status');if(g==='memory'){const icons=shuffle(['🍎','🐱','🚲','🌼','☀️','🎈','🍋','🐟','⚽','🍇']).slice(0,[3,4,6][lev-1]),deck=shuffle([...icons,...icons]),open=[],matched=new Set();let busy=false;const h=document.createElement('h3');h.textContent='Troba les parelles';const grid=document.createElement('div');grid.className='gamegrid';grid.style.gridTemplateColumns='repeat('+([3,4,4][lev-1])+',minmax(0,1fr))';deck.forEach((value,i)=>{const b=button('❔','tile');b.setAttribute('aria-label','Carta '+(i+1)+' tapada');b.onclick=()=>{if(busy||matched.has(i)||open.includes(i))return;b.textContent=value;b.classList.add('revealed');b.setAttribute('aria-label','Carta '+(i+1)+': '+value);open.push(i);if(open.length===2){const [a,z]=open;if(deck[a]===deck[z]){matched.add(a);matched.add(z);for(const k of [a,z]){grid.children[k].classList.add('matched');grid.children[k].disabled=true}open.length=0;fb.textContent=matched.size===deck.length?'🎉 Has trobat totes les parelles!':'✨ Parella trobada!'}else{busy=true;waitForContinue(()=>{for(const k of [a,z]){grid.children[k].textContent='❔';grid.children[k].classList.remove('revealed');grid.children[k].setAttribute('aria-label','Carta '+(k+1)+' tapada')}open.length=0;busy=false},'Continua')}}};grid.append(b)});area.append(h,fb,grid)}else if(g==='count'){const max=[5,8,12][lev-1],n=1+Math.floor(Math.random()*max),symbol=['🍓','⭐','🚗','🌻'][Math.floor(Math.random()*4)];const h=document.createElement('h3');h.textContent='Quants elements hi ha?';const symbols=document.createElement('div');symbols.className='symbols';symbols.textContent=Array(n).fill(symbol).join(' ');const opts=document.createElement('div');const choices=new Set([n]);while(choices.size<Math.min(4,max))choices.add(1+Math.floor(Math.random()*max));for(const v of shuffle([...choices])){const b=button(v);b.onclick=()=>{if(v===n){fb.textContent='🎉 Correcte!';opts.querySelectorAll('button').forEach(el=>el.disabled=true);completeRound(fb)}else fb.textContent='Torna-ho a provar 🙂'};opts.append(b)}area.append(h,symbols,opts,fb)}else if(g==='odd'){
  const sets=[
@@ -686,21 +686,37 @@ function startGame(g=game){clearGame();game=g;const serial=gameSerial,lev=Number
 // Activitats 3.3: ritme manual, reforç visual i cap dependència externa.
 function waitForContinue(fn,label='Continuem!'){
  const area=$('gamearea');area.querySelector('.continue-game')?.remove();
- const b=button(label,'continue-game');b.onclick=()=>{b.disabled=true;b.remove();fn()};area.append(b);return b;
+ const b=button(label,'continue-game');b.onclick=()=>{b.disabled=true;stopCelebration();b.remove();fn()};area.append(b);return b;
+}
+let celebrationAudio=null,celebrationTimer=null,celebrationIndex=0;
+function stopCelebration(){
+ if(celebrationAudio){celebrationAudio.pause();celebrationAudio.currentTime=0}
+ if(celebrationTimer!==null){clearTimeout(celebrationTimer);celebrationTimer=null}
+ document.querySelectorAll('.celebration').forEach(el=>el.remove());
 }
 function celebrate(fb,final=true){
- if($('celebration-sound')?.checked){try{const A=window.AudioContext||window.webkitAudioContext;if(A){const ctx=new A(),o=ctx.createOscillator(),gain=ctx.createGain();o.connect(gain);gain.connect(ctx.destination);gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.frequency.setValueAtTime(523,ctx.currentTime);o.frequency.setValueAtTime(659,ctx.currentTime+.12);o.start();o.stop(ctx.currentTime+.35);o.onended=()=>ctx.close()}}catch{}}
- fb.classList.add('success-large');fb.textContent=final?['MOLT BÉ!','GENIAL!','HO HAS ACONSEGUIT!'][Math.floor(Math.random()*3)]:'MOLT BÉ!';
- document.querySelector('.celebration')?.remove();
+ stopCelebration();
+ const messages=['MOLT BÉ!','GENIAL!','HO HAS ACONSEGUIT!'];
+ fb.classList.add('success-large');fb.classList.toggle('success-finale',final);
+ fb.textContent=messages[celebrationIndex++%messages.length];
+ if($('celebration-sound')?.checked){
+  try{if(!celebrationAudio){celebrationAudio=new Audio('./audio/aplaudiments.mp3');celebrationAudio.volume=.65}celebrationAudio.currentTime=0;const playback=celebrationAudio.play();if(playback)playback.catch(()=>{})}catch{}
+ }
  if(document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const layer=document.createElement('div');layer.className='celebration';layer.setAttribute('aria-hidden','true');
- for(let i=0;i<(final?28:10);i++){const x=document.createElement('span');x.textContent=['🎉','🎊','●','★'][i%4];x.style.left=(i*37%100)+'%';x.style.setProperty('--drift',((i%5-2)*35)+'px');x.style.color=['#0675a1','#c24576','#ad7400','#2c8547'][i%4];layer.append(x)}
- $('gamearea').append(layer);layer.addEventListener('animationend',()=>layer.remove(),{once:true});
+ for(let i=0;i<(final?64:40);i++){
+  const x=document.createElement('span');x.className=i%5===0?'confetti-streamer':'confetti-piece';
+  x.style.left=(i*37%100)+'%';x.style.setProperty('--drift',((i%7-3)*45)+'px');
+  x.style.setProperty('--delay',(i%8*.08)+'s');x.style.setProperty('--turn',((i%2?1:-1)*540)+'deg');
+  x.style.backgroundColor=['#0085b5','#e83d87','#f8b500','#239c62','#8051cb'][i%5];layer.append(x);
+ }
+ document.body.append(layer);
+ celebrationTimer=setTimeout(()=>{layer.remove();celebrationTimer=null},3800);
 }
 function completeRound(fb){celebrate(fb);waitForContinue(()=>startGame())}
 const legacyStartGame=startGame;
 startGame=function(g=game){
- document.querySelector('.celebration')?.remove();
+ stopCelebration();
  if('speechSynthesis' in window) speechSynthesis.cancel();
  if(!['relate','words','differences','rosco'].includes(g)){legacyStartGame(g);return}
  clearGame();game=g;const lev=Number($('gamelevel').value),area=$('gamearea');area.replaceChildren();

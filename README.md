@@ -104,3 +104,17 @@ Pendent abans de publicar: comprovació visual en PC, mòbil i CUBOT; interacci�
 3. Quan David confirmi la publicació, pujar el contingut del paquet a l’arrel del repositori existent.
 4. Comprovar Versió 3.3.0 al peu, prémer Actualitza si apareix i verificar els jocs i preferits.
 5. Per revertir, restaurar el commit anterior i publicar un identificador de memòria cau nou a sw.js perquè els dispositius rebin la reversió.
+
+
+## Correcció 3.3.1
+
+Missatges de celebració molt més grans amb fons i marc. Alternança MOLT BÉ!, GENIAL! i HO HAS ACONSEGUIT! també en encerts parcials. Confeti de colors i serpentines a tota la pantalla durant uns tres segons, sense capturar tocs. Aplaudiments generats de tres segons substitueixen el xiulet: so opcional, sense superposicions, inclòs a la memòria cau per funcionar sense connexió. Continuem! o canviar de joc cancel·la el so i l’efecte.
+
+Es conserven les animacions del logotip i els serveis. Windows → Accessibilitat → Efectes visuals → Efectes d’animació ha d’estar activat per veure el moviment. La preferència de reduir moviment del sistema i de Ment Activa continua respectant-se.
+
+Àudio: efecte original generat amb Sound, només aplaudiments, sense música ni paraules. Vegeu VALIDACIO_3_3_1.md per l’abast de les proves.
+
+
+## 3.3.2 — Aplaudiments escollits
+
+Substituït el clip generat per un fragment de 3,5 segons del fitxer d’aplaudiments aportat per David, amb final suavitzat. El confeti segueix sent un efecte de codi lleuger; els vídeos aportats són referències i no estan incrustats. Proves funcionals repetides amb resultat correcte; falta prova visual i d’audició al PC real.

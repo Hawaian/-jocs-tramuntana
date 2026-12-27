@@ -1,3 +1,7 @@
+# 3.3.1 — Celebracions
+
+Aplaudiments opcionals de 3 segons, missatges molt grans i variats, confeti i serpentines de pantalla completa. Continuem! cancel·la els efectes. Reducció de moviment respectada; animacions del logotip i serveis conservades.
+
 # 3.3.0 — preparada per revisar
 
 Quatre activitats pròpies noves, avanç manual, celebracions grans amb confeti, reducció de moviment i so opcional. Consell i domini ajornats. Vegeu README per l’abast i les comprovacions pendents.
