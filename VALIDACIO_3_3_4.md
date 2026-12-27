@@ -1,0 +1,1 @@
+Proves DOM: nou jocs als tres nivells, 60 missatges positius i 60 d’ànim sense repetició consecutiva, ús de totes les frases, pista preservada i absència de confeti en errors. Proves de Continuem!, reducció de moviment i cancel·lació de so/efectes repetides. Pendent validació visual i d’audició al PC real.

@@ -118,3 +118,13 @@ Es conserven les animacions del logotip i els serveis. Windows → Accessibilita
 ## 3.3.2 — Aplaudiments escollits
 
 Substituït el clip generat per un fragment de 3,5 segons del fitxer d’aplaudiments aportat per David, amb final suavitzat. El confeti segueix sent un efecte de codi lleuger; els vídeos aportats són referències i no estan incrustats. Proves funcionals repetides amb resultat correcte; falta prova visual i d’audició al PC real.
+
+
+## 3.3.3
+
+Aplaudiments activats inicialment segons la petició de David, amb preferència desada i desactivació disponible. Botó Prova els aplaudiments i avís de fallada de reproducció. Confeti més abundant repartit des del primer instant i explosió central. No s’incorporen els vídeos de mostra.
+
+
+## 3.3.4 — Frases de reforç
+
+Encerts: GENIAL!, HO HAS ACONSEGUIT!, MOLT BÉ!, SEGUEIX AIXÍ!, alternats sense repetició consecutiva. Errors: Torna a intentar-ho!, Ànims!, Tu pots aconseguir-ho!, amb la pista corresponent i sense so negatiu. Gairebé! es reserva a Comptem quan la resposta és a una unitat. Les frases canvien amb les accions, sense interrupcions temporitzades. Parelles també celebra cada parella i el final.

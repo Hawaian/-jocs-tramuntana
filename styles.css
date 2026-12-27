@@ -459,3 +459,11 @@ body>.celebration .confetti-streamer{width:7px;height:65px;border-radius:7px}
 body.high-contrast #gamearea .success-large{color:#fff;background:#000;border-color:#fff}
 body.reduce-motion>.celebration{display:none!important}
 @media(prefers-reduced-motion:reduce){body>.celebration{display:none!important}}
+
+/* 3.3.3: efecte visible immediatament i explosió central. */
+body>.celebration span{width:18px;height:28px;animation-duration:3.1s}
+body>.celebration .confetti-streamer{width:10px;height:85px}
+body>.celebration .party-burst{position:absolute;left:50%;top:45%;font-size:clamp(100px,20vw,260px);line-height:1;transform:translate(-50%,-50%);animation:party333 2.8s ease-out both;filter:drop-shadow(0 8px 12px #0002)}
+@keyframes party333{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%,65%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+
+#gamearea .retry-feedback{font-size:clamp(24px,3vw,40px);font-weight:750;color:#315b79;background:#eef7ff;border:2px solid #a8c9dd;border-radius:16px;padding:18px;line-height:1.4}body.high-contrast #gamearea .retry-feedback{color:#fff;background:#000;border-color:#fff}
