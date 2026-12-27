@@ -4,7 +4,7 @@
 
 ▶️ **[Obre Ment Activa](https://hawaian.github.io/-jocs-tramuntana/)** · **[Registre de canvis](CHANGELOG.md)**
 
-**Versió 3.2.5 · 25 de novembre de 2026**
+**Versió 3.3.0.5 · 25 de novembre de 2026**
 
 ## Què hi trobaràs
 
@@ -77,3 +77,30 @@ La web es publica amb **GitHub Pages**. Supabase gestiona l’accés d’adminis
 Puja els fitxers actualitzats a l’arrel del repositori. Quan GitHub Pages acabi, comprova la versió al peu de la web. Si la PWA mostra **Actualitza**, prem aquest botó per carregar la nova versió. Anota els canvis a [CHANGELOG.md](CHANGELOG.md).
 
 *Centre Ocupacional Tramuntana · Recursos, estimulació i aprenentatge.*
+
+
+## Actualització 3.3.0 preparada
+
+Nou paquet preparat per revisar abans de publicar. La integració amb el Consell i qualsevol canvi de domini queden ajornats.
+
+- Nou: Relaciona (2/3/5 parelles) amb selecció per dos tocs, fletxa i marca de parella resolta.
+- Nou: Sopa de lletres (graelles 5/7/9): horitzontal, vertical i de dreta a esquerra. Selecció de primera i última lletra, sense arrossegar.
+- Nou: Troba les diferències: plafons de símbols quotidians amb 2/3/4 diferències; no són escenes fotogràfiques.
+- Nou: El rosco de les paraules: 4/6/10 lletres, opcions visuals als dos primers nivells i resposta escrita a l’avançat. Passa permet recuperar preguntes. Lectura de pistes a demanda si el navegador ho admet; la veu catalana depèn del dispositiu.
+- Tots els jocs avancen manualment amb Continuem!; Parelles deixa veure les cartes incorrectes fins a prémer Continua.
+- Reforços MOLT BÉ!, GENIAL!, HO HAS ACONSEGUIT!, grans, amb confeti i serpentines breus. Sense flaixos ni focs artificials intermitents. Reduir les animacions desactiva els efectes. So opcional desactivat d’entrada.
+- Els jocs nous s’incorporen als preferits, recents i fitxes amb els mateixos mecanismes existents. No es canvien els comptes, dades ni configuració de Supabase o GoatCounter.
+
+### Validació
+
+Sintaxi JavaScript correcta. Proves funcionals amb DOM simulat: inici dels 9 jocs als tres nivells, resolució dels quatre jocs nous, avanç manual de Comptem i respecte de reducció de moviment. Les crides de xarxa s’han simulat: aquestes proves no certifiquen sincronització real.
+
+Pendent abans de publicar: comprovació visual en PC, mòbil i CUBOT; interacció real amb la pantalla tàctil de 65 polzades; so i veu catalana; instal·lació/actualització i funcionament en mode avió després de carregar amb connexió; prova de preferits compartits entre dos dispositius. El navegador automatitzat no estava disponible durant la preparació.
+
+### Publicació i reversió
+
+1. Conservar una còpia del repositori abans de substituir fitxers.
+2. Revisar aquesta versió en un entorn de proves.
+3. Quan David confirmi la publicació, pujar el contingut del paquet a l’arrel del repositori existent.
+4. Comprovar Versió 3.3.0 al peu, prémer Actualitza si apareix i verificar els jocs i preferits.
+5. Per revertir, restaurar el commit anterior i publicar un identificador de memòria cau nou a sw.js perquè els dispositius rebin la reversió.

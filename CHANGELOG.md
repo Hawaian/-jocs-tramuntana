@@ -1,3 +1,7 @@
+# 3.3.0 — preparada per revisar
+
+Quatre activitats pròpies noves, avanç manual, celebracions grans amb confeti, reducció de moviment i so opcional. Consell i domini ajornats. Vegeu README per l’abast i les comprovacions pendents.
+
 # Registre de canvis de Tramuntana · Ment Activa
 
 ## 3.2.5 — 25/11/2026
