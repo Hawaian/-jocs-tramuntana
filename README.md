@@ -128,3 +128,10 @@ Aplaudiments activats inicialment segons la petició de David, amb preferència 
 ## 3.3.4 — Frases de reforç
 
 Encerts: GENIAL!, HO HAS ACONSEGUIT!, MOLT BÉ!, SEGUEIX AIXÍ!, alternats sense repetició consecutiva. Errors: Torna a intentar-ho!, Ànims!, Tu pots aconseguir-ho!, amb la pista corresponent i sense so negatiu. Gairebé! es reserva a Comptem quan la resposta és a una unitat. Les frases canvien amb les accions, sense interrupcions temporitzades. Parelles també celebra cada parella i el final.
+
+
+## 3.3.5 — Opcions
+
+Controls de so i proves traslladats de les activitats a ⚙ Opcions, apartat Celebracions. Nou botó Prova la celebració, sense iniciar ni reiniciar cap joc. Tanca la prova atura els efectes i retorna el focus al botó. Es conserva la preferència de so. Restableix les opcions també restableix el so activat.
+
+Secret addicional: cinc clics seguits a la versió mostren una frase sorpresa de Tramuntana amb pluja d’estrelles. No canvia jocs ni preferits, no envia esdeveniments d’analítica i respecta les preferències de so i moviment.

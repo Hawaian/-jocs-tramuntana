@@ -564,6 +564,7 @@ $('about-close').addEventListener('click',()=>infoDialog.close());
 // Opcions de visualització: accessibles i independents de la gestió de favorits.
 const accessMenu=$('access-menu'),heroSettings=$('hero-settings');
 function closeAccessMenu(returnFocus=false){
+  if($('celebration-preview')&&!$('celebration-preview').hidden){stopCelebration();$('celebration-preview').hidden=true}
   accessMenu.hidden=true;heroSettings.setAttribute('aria-expanded','false');
   if(returnFocus)heroSettings.focus();
 }
@@ -604,7 +605,7 @@ $('access-reset').addEventListener('click',()=>{
  for(const [className,key] of [['big','big'],['very-big','very-big'],['high-contrast','high-contrast'],['reduce-motion','reduce-motion']]){
   document.body.classList.remove(className);saveAccessSetting(key,false);
  }
- refreshAccessMenu();$('access-large').focus();
+ soundToggle.checked=true;try{localStorage.removeItem('mentactiva-aplaudiments')}catch{}stopCelebration();$('celebration-preview').hidden=true;refreshAccessMenu();$('access-large').focus();
 });
 document.addEventListener('pointerdown',event=>{
  if(!accessMenu.hidden&&!accessMenu.contains(event.target)&&!heroSettings.contains(event.target))closeAccessMenu();
@@ -706,6 +707,10 @@ function playApplause(report=false){
 const soundToggle=$('celebration-sound');
 try{soundToggle.checked=localStorage.getItem('mentactiva-aplaudiments')!=='off'}catch{soundToggle.checked=true}
 soundToggle.addEventListener('change',()=>{try{localStorage.setItem('mentactiva-aplaudiments',soundToggle.checked?'on':'off')}catch{}if(!soundToggle.checked)stopCelebration()});
+$('test-celebration').addEventListener('click',()=>{
+ $('celebration-preview').hidden=false;celebrate($('celebration-preview-message'));$('close-celebration-preview').focus();
+});
+$('close-celebration-preview').addEventListener('click',()=>{stopCelebration();$('celebration-preview').hidden=true;$('test-celebration').focus()});
 $('test-applause').addEventListener('click',()=>{soundToggle.checked=true;try{localStorage.setItem('mentactiva-aplaudiments','on')}catch{}playApplause(true)});
 const positivePhrases=['GENIAL!','HO HAS ACONSEGUIT!','MOLT BÉ!','SEGUEIX AIXÍ!'];
 const retryPhrases=['Torna a intentar-ho!','Ànims!','Tu pots aconseguir-ho!'];
@@ -795,3 +800,14 @@ if('serviceWorker' in navigator){
   }catch{}
  });
 }
+
+// Secret 3.3.5: cinc tocs a la versió; només un reforç lúdic, sense dades ni estadístiques.
+let secretTaps=0,secretLast=0,secretTimer=null;
+$('version-secret').addEventListener('click',()=>{
+ const now=Date.now();secretTaps=now-secretLast<1800?secretTaps+1:1;secretLast=now;
+ if(secretTaps<5)return;secretTaps=0;
+ let toast=$('secret-message');if(!toast){toast=document.createElement('p');toast.id='secret-message';toast.setAttribute('role','status');document.body.append(toast)}
+ celebrate(toast,false);toast.textContent=['AVUI BRILLES AMB LLUM PRÒPIA! ⭐','TRAMUNTANA TÉ UN EQUIP ESTEL·LAR! 🌟','PETITS PASSOS, GRANS ÈXITS! ✨'][Math.floor(Math.random()*3)];
+ const layer=document.querySelector('.celebration');if(layer)for(const piece of layer.querySelectorAll('span')){piece.textContent='★';piece.style.backgroundColor='transparent';piece.style.color='#f5b400';piece.classList.add('secret-star')}
+ if(secretTimer)clearTimeout(secretTimer);secretTimer=setTimeout(()=>{toast.remove();secretTimer=null},4500);
+});

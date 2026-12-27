@@ -1,0 +1,1 @@
+Proves DOM passades: regressió dels nou jocs als tres nivells, frases sense repetició, reducció de moviment, controls a Opcions, prova de celebració sense modificar el joc, tancament i retorn del focus, secret només amb cinc clics i joc preservat. Falta comprovació visual i d’audició al PC real.
